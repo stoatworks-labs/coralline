@@ -1,9 +1,12 @@
 # coralline
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
-> (Anthropic), directed and reviewed by a human author. **It has never been loaded
-> into Resolume.** Not Arena, not Avenue, on no platform: everything below is
-> measured by an offline harness that drives the real plugin class in a headless
+> (Anthropic), directed and reviewed by a human author. It has been run in
+> **Resolume Arena 7.29.0 on macOS** once (2026-12-13, driven over REST; see
+> [Status](#status)): both plugins register, every control acts in Arena's output,
+> the model steps by the clock at Arena's ~120 fps, beat seeds follow Arena's
+> tempo, and the Over at Mix 0 is the clip in every pixel. Never on Windows or in
+> Avenue. Everything else below is measured by an offline harness that drives the real plugin class in a headless
 > GL context, and by a host-shaped loader (oxbow) that reads both registrations
 > back the way a host does and renders through them. `cltest --steady` requires
 > the empty field to stay put bit for bit; `--ode` holds a uniform field to the
@@ -129,11 +132,51 @@ not start again.
 
 ## Status
 
-**v0.1.0, 2026-12-12, and honestly early. Never loaded into Resolume** — not
-Arena, not Avenue, on no platform; never built on Windows. A host-shaped loader
+**v0.1.0, 2026-12-12, and honestly early.** Run in Resolume Arena 7.29.0 on
+macOS once (below); never in Avenue, never built on Windows. A host-shaped loader
 (oxbow) reads both plugins' names, ids and types from the universal bundles and
 renders through them. Everything below was built and measured on macOS (Apple
 Silicon).
+
+### In Resolume Arena 7.29.0, on macOS (2026-12-13)
+
+The 0.1.0 universal bundles, in Arena 7.29.0 on an Apple M4 Max at about 120 fps
+(a 120 Hz display), driven over Arena's REST API and read back with full-resolution
+(1920x1080) monitor snapshots:
+
+- **Registration.** `SW Coralline` (GS01, source) and `SW Coral Over` (GS02,
+  effect) load and register. All 25 and 31 parameters arrive as declared, with
+  every default as `cltest --list` gives it (the Over gains Arena's own Opacity).
+  Nothing from either plugin in Arena's log.
+- **Speed is steps per second, not per frame.** From the Centre seed (which
+  repeats exactly), Arena ran at Speed 0.2 (240 steps/s) for 5.005 s, then was
+  frozen. The harness, stepping an exact count from the same seed at 1920x1080,
+  matches Arena's picture best at **1 200 steps** (mean difference 0.003 levels,
+  one pixel off by more than 8) against 1 201 expected; 1 190 and 1 210 are three
+  to four times further off, and 2 400 (what a per-frame clock would have done at
+  120 fps) is nowhere near.
+- **Speed 0 is frozen**: snapshots are identical, bit for bit, at any setting.
+- **Every control acts in Arena's output.** Rendering controls on a frozen
+  pattern, against a noise floor of exactly zero: Look, Palette, Hue, Lamp Angle,
+  Lamp Height (Relief), Edge (Ink), Contours (Contour), Invert, Scale, Sim Res;
+  on the Over also Tint, Mix and Opacity. Model controls, regrown from the
+  Centre seed for 4 s against a repeat floor of 0.51 levels: Pattern, Fine Feed
+  (both ways), Fine Kill, Map, Map Amount and Map Angle (Horizontal), 1.9–4.5
+  levels each. Seed reseeds at once (all four other kinds); Drip 0.5 stamps
+  seeds at Speed 0, Drip 0 nothing.
+- **Seed on Beat follows Arena's tempo**: 16 seeding events in 8 s at Beats,
+  120 BPM; 8 at 60 BPM; 4 at Bars, 120 BPM; 0 Off; gaps 0.5, 1 and 2 s.
+- **The Over at Mix 0 is the clip**: all 2 073 600 pixels identical to the bare
+  clip (Resolume's `Beat 001.mov`, paused).
+- **Clip Luma lands where the clip is.** On a card white only in its top-left
+  quadrant (Pattern Dark Mitosis, Pattern Light Holes, Tint off), the pattern
+  covers **0.77** of the white quadrant and **0.24** of each black one. Pattern
+  Light → Coral moved only the white quadrant (0.58); Pattern Dark → Worms only
+  the black (0.39); Blur 0.9 widened the boundary between the two patterns to
+  160 px, against 25–68 px across repeats and Blur 0. Feed From Clip 0.3 on the
+  playing clip at Speed 0 changes the field (mean 59 levels in 2 s); Feed 0
+  leaves it bit-still.
+- Not tried in Arena: Avenue, a live camera, other GPUs, Windows, 4K output.
 
 What is measured, on this machine. Every check that reads the grid runs at two
 rasters, 640x360 and 320x180 (one cell a pixel), and its tolerance is derived:

@@ -236,13 +236,17 @@ through `AdvanceForTest`: no frame timing can leak into a measurement.
 
 ## Assumed, not verified
 
-- **Never loaded into Resolume.** Registration, the parameter surface, the clock
-  vote against Arena's milliseconds, the bar phase from Arena's transport: all
-  from the fleet's shared code and the harness, none seen in a host. Arena at
-  ~120 fps is covered by `--fps` (118) but not observed.
+- **Run in Arena 7.29.0 on macOS once (2026-12-13)**, not on Windows or in Avenue:
+  registration, parameters and defaults, the clock at ~120 fps (Arena's picture
+  matches the harness at 1 200 steps against 1 201 expected), beat seeding against
+  Arena's tempo, Mix 0 exact, Clip Luma placement on a quadrant card, every
+  control live (README, Status). The Arena trap for anyone repeating it: a Grid
+  or Random Dots Reset is salted per reset and Noise Field diverges with step
+  jitter, so an A/B of a model control must regrow from the Centre seed, or
+  compare statistics, never pixels of a long run.
 - **Windows** has never been built. The CMake has the WIN32 branch from fanfold.
-- **The Over's Clip Luma and Feed From Clip** are swept and looked at, not
-  measured. The Blur is not measured against a Gaussian.
+- **The Over's Clip Luma** is placed right in Arena (a quadrant card) but its
+  luma-to-(F, k) curve is not measured; **Feed From Clip** is swept, not measured. The Blur is not measured against a Gaussian.
 - **Scale, Hue, Invert, the Ink edge, Contour placement** are swept, not measured.
 - **The classifier's thresholds are this model's, at these constants**, measured
   at 25 000 steps from Random Dots. Another seed or a much longer run may move a
