@@ -5,8 +5,8 @@
 > **Resolume Arena 7.29.0 on macOS** once (2026-12-13, driven over REST; see
 > [Status](#status)): both plugins register, every control acts in Arena's output,
 > the model steps by the clock at Arena's ~120 fps, beat seeds follow Arena's
-> tempo, and the Over at Mix 0 is the clip in every pixel. Never on Windows or in
-> Avenue. Everything else below is measured by an offline harness that drives the real plugin class in a headless
+> tempo, and the Over at Mix 0 is the clip in every pixel. On Windows it compiles
+> in CI; its Arena run on win-lab is in progress at the tag. Never in Avenue. Everything else below is measured by an offline harness that drives the real plugin class in a headless
 > GL context, and by a host-shaped loader (oxbow) that reads both registrations
 > back the way a host does and renders through them. `cltest --steady` requires
 > the empty field to stay put bit for bit; `--ode` holds a uniform field to the
@@ -132,8 +132,9 @@ not start again.
 
 ## Status
 
-**v0.1.0, 2026-12-12, and honestly early.** Run in Resolume Arena 7.29.0 on
-macOS once (below); never in Avenue, never built on Windows. A host-shaped loader
+**v0.1.0, 2026-12-13, and honestly early.** Run in Resolume Arena 7.29.0 on
+macOS once (below); on Windows, built by the release workflow (windows-2022, x64)
+and in the fleet's Arena gate on win-lab at the tag (result to follow); never in Avenue. A host-shaped loader
 (oxbow) reads both plugins' names, ids and types from the universal bundles and
 renders through them. Everything below was built and measured on macOS (Apple
 Silicon).
@@ -146,7 +147,9 @@ The 0.1.0 universal bundles, in Arena 7.29.0 on an Apple M4 Max at about 120 fps
 
 - **Registration.** `SW Coralline` (GS01, source) and `SW Coral Over` (GS02,
   effect) load and register. All 25 and 31 parameters arrive as declared, with
-  every default as `cltest --list` gives it (the Over gains Arena's own Opacity).
+  every default as `cltest --list` gives it (the Over gains Arena's own Opacity);
+  the release has 26 and 32, the About block's User guide button added at
+  registration.
   Nothing from either plugin in Arena's log.
 - **Speed is steps per second, not per frame.** From the Centre seed (which
   repeats exactly), Arena ran at Speed 0.2 (240 steps/s) for 5.005 s, then was
@@ -176,7 +179,7 @@ The 0.1.0 universal bundles, in Arena 7.29.0 on an Apple M4 Max at about 120 fps
   160 px, against 25–68 px across repeats and Blur 0. Feed From Clip 0.3 on the
   playing clip at Speed 0 changes the field (mean 59 levels in 2 s); Feed 0
   leaves it bit-still.
-- Not tried in Arena: Avenue, a live camera, other GPUs, Windows, 4K output.
+- Not tried in Arena on macOS: Avenue, a live camera, other GPUs, 4K output.
 
 What is measured, on this machine. Every check that reads the grid runs at two
 rasters, 640x360 and 320x180 (one cell a pixel), and its tolerance is derived:
@@ -235,7 +238,8 @@ cells; Quarter is what 4K wants.
 
 What is **not** verified, and is the honest limit of this release:
 
-- **Not in Resolume at all**, not on Windows, not in front of a live camera.
+- **Not in Avenue**, not in front of a live camera, not through a whole show;
+  on Windows only in the fleet's software-rendered gate.
 - **The Over's Clip Luma map and Feed From Clip** are swept (they change the
   picture) and looked at, but no check holds their numbers.
 - **The Blur** is not measured against a Gaussian; **Scale** and **Hue** are
