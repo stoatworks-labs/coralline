@@ -255,6 +255,9 @@ Not in 0.1.0, and why:
 - Other reaction-diffusion models (FitzHugh–Nagumo, Brusselator), 3-D,
   anisotropic diffusion, audio drive, a browser demo.
 
+The [user guide](docs/USER-GUIDE.md) ([on the site](https://stoatworks-labs.com/software/coralline/guide/))
+covers every control, the Over, recipes, flashing, and what to do when it looks wrong.
+
 ## Build
 
 C++17 + GLSL 4.10, CMake, FFGL 2.1 (SDK vendored as a submodule). macOS builds
@@ -290,7 +293,7 @@ are universal (arm64 + x86_64); Windows needs GLEW via vcpkg.
     tools/verify.sh                                 all of it, from a fresh universal build
 
 <!-- attributions:start -->
-This project is built on other people's work -- see [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+This project is built on other people's work — see [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
 <!-- attributions:end -->
 
 ## Licence

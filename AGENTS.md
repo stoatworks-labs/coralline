@@ -244,7 +244,8 @@ through `AdvanceForTest`: no frame timing can leak into a measurement.
   or Random Dots Reset is salted per reset and Noise Field diverges with step
   jitter, so an A/B of a model control must regrow from the Centre seed, or
   compare statistics, never pixels of a long run.
-- **Windows** has never been built. The CMake has the WIN32 branch from fanfold.
+- **Windows** compiles in CI (`release.yml`, windows-2022, first run 2026-12-13, clean);
+  the WIN32 branch of the CMake is fanfold's. Its Arena run is the README's Status.
 - **The Over's Clip Luma** is placed right in Arena (a quadrant card) but its
   luma-to-(F, k) curve is not measured; **Feed From Clip** is swept, not measured. The Blur is not measured against a Gaussian.
 - **Scale, Hue, Invert, the Ink edge, Contour placement** are swept, not measured.
