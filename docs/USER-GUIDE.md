@@ -23,8 +23,10 @@ the offline harness, not captured from Resolume.*
 > declared with its default, every control changes Arena's own output, the model runs at the
 > same steps a second at Arena's ~120 fps as the harness at 60, Seed on Beat follows Arena's
 > tempo, the Over at Mix 0 is the clip exactly, and Clip Luma grows the light pattern where the
-> clip is light. On Windows they build cleanly in the release workflow but haven't been
-> checked in Arena there yet. Everything else is measured offline on an Apple Silicon Mac,
+> clip is light. On Windows, in Arena 7.27.1 on software rendering (the fleet's Arena gate,
+> on the release workflow's build of the tagged code), both plugins load and register, every
+> control is as declared, both render, the controls move the picture, and Arena's log stays
+> clean. Everything else is measured offline on an Apple Silicon Mac,
 > by a harness that drives the plugins' own classes in a headless GL context: an empty field
 > stays put bit for bit, a uniform field follows the reaction's own solution, a spike of either
 > chemical spreads with the heat kernel's variance, U exactly twice as fast as V, every named

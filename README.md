@@ -6,7 +6,8 @@
 > [Status](#status)): both plugins register, every control acts in Arena's output,
 > the model steps by the clock at Arena's ~120 fps, beat seeds follow Arena's
 > tempo, and the Over at Mix 0 is the clip in every pixel. On Windows it compiles
-> in CI; its Arena run on win-lab is in progress at the tag. Never in Avenue. Everything else below is measured by an offline harness that drives the real plugin class in a headless
+> in CI, and in Arena 7.27.1 on software rendering (the fleet's gate, on the
+> tagged build) both plugins load, register and render. Never in Avenue. Everything else below is measured by an offline harness that drives the real plugin class in a headless
 > GL context, and by a host-shaped loader (oxbow) that reads both registrations
 > back the way a host does and renders through them. `cltest --steady` requires
 > the empty field to stay put bit for bit; `--ode` holds a uniform field to the
@@ -29,6 +30,38 @@ grows the pattern on the picture.
 <sub>SW Coralline at its defaults: Coral, Relief, the Coral palette, 20 000 steps
 in. Rendered by the plugin's offline harness (`cltest`), not captured from
 Resolume.</sub>
+
+<!-- downloads:start -->
+
+## Download
+
+**[v0.1.0](https://github.com/stoatworks-labs/coralline/releases/tag/v0.1.0)** — prebuilt for macOS and Windows. Pick your platform:
+
+<details>
+<summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
+
+| Build | Download | Size |
+| --- | --- | --- |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`coralline-0.1.0-macos-universal.dmg`](https://github.com/stoatworks-labs/coralline/releases/download/v0.1.0/coralline-0.1.0-macos-universal.dmg) | 430 KB |
+| Universal (Apple Silicon + Intel) · .zip archive | [`coralline-macos-universal.zip`](https://github.com/stoatworks-labs/coralline/releases/latest/download/coralline-macos-universal.zip) | 376 KB |
+
+</details>
+
+<details>
+<summary><b>Windows</b> — x64</summary>
+
+| Build | Download | Size |
+| --- | --- | --- |
+| x64 · .exe installer | [`coralline-0.1.0-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/coralline/releases/download/v0.1.0/coralline-0.1.0-windows-x86_64-setup.exe) | 255 KB |
+| x64 · .zip archive | [`coralline-windows-x86_64.zip`](https://github.com/stoatworks-labs/coralline/releases/latest/download/coralline-windows-x86_64.zip) | 232 KB |
+
+</details>
+
+All builds, checksums and release notes: [github.com/stoatworks-labs/coralline/releases](https://github.com/stoatworks-labs/coralline/releases).
+
+The Windows builds are unsigned, so SmartScreen warns once.
+
+<!-- downloads:end -->
 
 ## The one idea
 
@@ -134,7 +167,7 @@ not start again.
 
 **v0.1.0, 2026-12-13, and honestly early.** Run in Resolume Arena 7.29.0 on
 macOS once (below); on Windows, built by the release workflow (windows-2022, x64)
-and in the fleet's Arena gate on win-lab at the tag (result to follow); never in Avenue. A host-shaped loader
+and run through the fleet's Arena gate (below); never in Avenue. A host-shaped loader
 (oxbow) reads both plugins' names, ids and types from the universal bundles and
 renders through them. Everything below was built and measured on macOS (Apple
 Silicon).
@@ -180,6 +213,18 @@ The 0.1.0 universal bundles, in Arena 7.29.0 on an Apple M4 Max at about 120 fps
   playing clip at Speed 0 changes the field (mean 59 levels in 2 s); Feed 0
   leaves it bit-still.
 - Not tried in Arena on macOS: Avenue, a live camera, other GPUs, 4K output.
+
+### In Resolume Arena 7.27.1, on Windows (2026-12-13)
+
+The release workflow's x64 DLLs from the v0.1.0 tag, through the fleet's Arena gate
+(plugin-bench's arenaprobe, on a Windows VM with software rendering, 320x240 grabs):
+15 checks passed, none failed, one skipped. Both plugins load and register as GS01
+source and GS02 effect; all 26 and 33 controls arrive with the declared name, order,
+type, range and default; both render; 12 of the source's controls and 22 of the Over's
+move the picture, most of them measured with Speed 0 so the field holds still (the
+rest read inconclusive against a picture that grows on its own, not dead); Arena's log
+stays clean and Arena survives the run. Feed From Clip was skipped: the gate's clip is
+a still, and Feed reads motion. Nothing on a Windows GPU, and nothing was timed.
 
 What is measured, on this machine. Every check that reads the grid runs at two
 rasters, 640x360 and 320x180 (one cell a pixel), and its tolerance is derived:
