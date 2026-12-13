@@ -59,9 +59,17 @@ Resolume.</sub>
 
 All builds, checksums and release notes: [github.com/stoatworks-labs/coralline/releases](https://github.com/stoatworks-labs/coralline/releases).
 
-The Windows builds are unsigned, so SmartScreen warns once.
+macOS builds are signed and notarised and open normally. The Windows builds are unsigned, so SmartScreen warns once.
 
 <!-- downloads:end -->
+
+## Video
+
+> **Photosensitivity warning:** at some settings these plugins can sweep light and dark fronts
+> past fast enough to flash. Measured frame by frame, nothing in the video goes over three
+> flashes a second.
+
+[![Coralline: Gray-Scott reaction-diffusion, for Resolume](docs/video-thumb.png)](https://www.youtube.com/watch?v=FDQ02Qoduuw)
 
 ## The one idea
 
